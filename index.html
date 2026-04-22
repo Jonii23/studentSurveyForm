@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Student Eats Survey | Rondebosch Residences</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8dfd3 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 2rem 1rem;
+            color: #1e1a15;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* header card */
+        .hero {
+            background: #1e2a1f;
+            background-image: radial-gradient(circle at 10% 20%, #2c3e2b, #0f1a0e);
+            border-radius: 2rem;
+            padding: 2rem 2rem 1.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.25);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero .tagline {
+            font-size: 1.05rem;
+            opacity: 0.85;
+            margin-top: 0.5rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            display: inline-block;
+            padding-top: 0.6rem;
+        }
+
+        .badge {
+            background: #f4a261;
+            color: #1e1a15;
+            font-weight: 600;
+            font-size: 0.75rem;
+            display: inline-block;
+            padding: 0.25rem 0.9rem;
+            border-radius: 40px;
+            margin-bottom: 1rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* main form card */
+        .form-card {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 40px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: all 0.2s ease;
+        }
+
+        .section {
+            padding: 1.8rem 2rem;
+            border-bottom: 1px solid #ede6dc;
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.6rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #2c3e2b;
+            letter-spacing: -0.2px;
+        }
+
+        .section-icon {
+            font-size: 1.8rem;
+        }
+
+        .question {
+            margin-bottom: 1.8rem;
+        }
+
+        .question label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.7rem;
+            font-size: 1rem;
+            color: #2d3e2a;
+        }
+
+        .question small {
+            font-weight: normal;
+            font-size: 0.8rem;
+            color: #a1825a;
+            display: block;
+            margin-top: 0.2rem;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 0.9rem 1rem;
+            border: 1.5px solid #e2d9cf;
+            border-radius: 1.2rem;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #ffffff;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #f4a261;
+            box-shadow: 0 0 0 3px rgba(244,162,97,0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .radio-group, .checkbox-group {
+            background: #fefaf5;
+            padding: 0.8rem 1rem;
+            border-radius: 1.2rem;
+            border: 1px solid #efe2d4;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .radio-option input, .checkbox-option input {
+            width: auto;
+            margin-right: 0px;
+            transform: scale(1.1);
+            accent-color: #f4a261;
+        }
+
+        .radio-option label, .checkbox-option label {
+            margin-bottom: 0;
+            font-weight: 500;
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: #e9dfd3;
+        }
+
+        .submit-area {
+            background: #fefaf5;
+            padding: 1.8rem 2rem;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: #1e2a1f;
+            border: none;
+            padding: 1rem 2.2rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            border-radius: 3rem;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            max-width: 280px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .submit-btn:hover {
+            background: #f4a261;
+            color: #1e1a15;
+            transform: scale(1.02);
+        }
+
+        .toast-msg {
+            background: #2c5f2d;
+            color: white;
+            padding: 0.9rem;
+            border-radius: 2rem;
+            margin-top: 1.2rem;
+            font-weight: 500;
+            text-align: center;
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #6c5a48;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .section {
+                padding: 1.3rem 1.2rem;
+            }
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="hero">
+        <div class="badge">📋 INDEPENDENT RESEARCH — NOT UCT HOUSING</div>
+        <h1>🍽️ Student Food Needs Survey</h1>
+        <p>Rondebosch Residences • Real voices, no assumptions</p>
+        <div class="tagline">We’re not guessing — we’re asking YOU what’s missing.</div>
+    </div>
+
+    <div class="form-card">
+        <form id="studentSurveyForm">
+            <!-- SECTION 1: DAILY REALITY -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">📆</span>
+                    <span>1. Your daily reality</span>
+                </div>
+                <div class="question">
+                    <label>1. On a normal weekday, how do you feel about getting lunch? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="lunchFeeling" value="It’s easy" required><label>It’s easy</label></div>
+                        <div class="radio-option"><input type="radio" name="lunchFeeling" value="It’s annoying / stressful"><label>It’s annoying / stressful</label></div>
+                        <div class="radio-option"><input type="radio" name="lunchFeeling" value="I don’t think about it"><label>I don’t think about it</label></div>
+                        <div class="radio-option"><input type="radio" name="lunchFeeling" value="I often don’t eat lunch because it’s too much effort"><label>I often don’t eat lunch because it’s too much effort</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>2. What’s the biggest problem with food options near your res right now? *</label>
+                    <textarea name="foodProblem" placeholder="Write what you actually experience — e.g., too expensive, bland, far, closes early, no variety..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label>3. What do you wish existed near your res that doesn’t exist right now? *</label>
+                    <textarea name="wishExists" placeholder="Be honest — anything you crave or need (even unrealistic)"></textarea>
+                </div>
+            </div>
+
+            <!-- SECTION 2: MONEY & MEALS -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">💰</span>
+                    <span>2. Money & meals</span>
+                </div>
+                <div class="question">
+                    <label>4. On a tight week (low money), what do you end up eating for lunch? *</label>
+                    <textarea name="tightWeekMeal" placeholder="Examples: nothing, bread, noodles, leftovers, R10 snack, etc." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label>5. What’s the maximum you’d willingly pay for a really good, filling lunch? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="maxPrice" value="R0–R20" required><label>R0–R20</label></div>
+                        <div class="radio-option"><input type="radio" name="maxPrice" value="R21–R35"><label>R21–R35</label></div>
+                        <div class="radio-option"><input type="radio" name="maxPrice" value="R36–R50"><label>R36–R50</label></div>
+                        <div class="radio-option"><input type="radio" name="maxPrice" value="R50+"><label>R50+</label></div>
+                        <div class="radio-option"><input type="radio" name="maxPrice" value="I’d pay more if it’s worth it"><label>I’d pay more if it’s worth it</label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>6. Have you ever felt like there’s no good food option that fits both your budget and your taste? *</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="noOptionFit" value="Yes – all the time" required><label>Yes – all the time</label></div>
+                        <div class="radio-option"><input type="radio" name="noOptionFit" value="Sometimes"><label>Sometimes</label></div>
+                        <div class="radio-option"><input type="radio" name="noOptionFit" value="Rarely"><label>Rarely</label></div>
+                        <div class="radio-option"><input type="radio" name="noOptionFit" value="No"><label>No</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: WHAT WOULD ACTUALLY HELP YOU -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">🔥</span>
+                    <span>3. What would actually help you</span>
+                </div>
+                <div class="question">
+                    <label>7. What would make you buy lunch from a spot more often? (pick the MOST important) *</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Lower price" required><label>Lower price</label></div>
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Bigger portions"><label>Bigger portions</label></div>
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Better taste (less bland)"><label>Better taste (less bland)</label></div>
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Faster service (no long queue)"><label>Faster service (no long queue)</label></div>
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Open later hours"><label>Open later hours</label></div>
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Closer to my res"><label>Closer to my res</label></div>
+                        <div class="radio-option"><input type="radio" name="buyReason" value="Other:"><label>Other: <input type="text" name="buyReasonOther" style="width:auto; display:inline-block; margin-left:8px; padding:0.4rem 0.8rem;" placeholder="e.g., more protein"></label></div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <label>8. If someone asked you “what kind of food do you wish was sold near res?” – what would you say? *</label>
+                    <textarea name="wishFoodType" placeholder="Real meals, specific dishes, flavours, style..." required></textarea>
+                </div>
+
+                <div class="question">
+                    <label>9. Is there a street food or home-style meal you miss from home or township that you can’t get near campus?</label>
+                    <div class="radio-group">
+                        <div class="radio-option"><input type="radio" name="missHomeFood" value="Yes – tell me what:"><label>Yes – tell me what: <input type="text" name="missHomeDetails" style="width:auto; margin-left:8px; padding:0.4rem 0.8rem;" placeholder="e.g., kota, chakalaka, vetkoek"></label></div>
+                        <div class="radio-option"><input type="radio" name="missHomeFood" value="No"><label>No</label></div>
+                        <div class="radio-option"><input type="radio" name="missHomeFood" value="I never really had that"><label>I never really had that</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: LAST THING (IMPORTANT) -->
+            <div class="section">
+                <div class="section-title">
+                    <span class="section-icon">💡</span>
+                    <span>4. Last thing (real talk)</span>
+                </div>
+                <div class="question">
+                    <label>10. What’s one thing most people get wrong about what students actually need for food? *</label>
+                    <textarea name="wrongPerception" placeholder="Be real — share what outsiders or vendors misunderstand" required></textarea>
+                </div>
+                <div class="question">
+                    <label>Optional: Your residence area (helps us understand location gaps)</label>
+                    <select name="residenceArea">
+                        <option value="">Prefer not to say</option>
+                        <option value="UCT Residence">UCT Residence</option>
+                        <option value="Rondebosch Main Road area">Rondebosch Main Road area</option>
+                        <option value="Off-campus private res">Off-campus private res</option>
+                        <option value="Other near UCT">Other near UCT</option>
+                    </select>
+                </div>
+                <div class="question">
+                    <label>Email (optional – only if you want summary of findings)</label>
+                    <input type="email" name="userEmail" placeholder="your@email.com">
+                    <small>We won't spam, only research insights.</small>
+                </div>
+            </div>
+
+            <div class="submit-area">
+                <button type="submit" class="submit-btn">✍️ Send my answers – help build real food</button>
+                <div id="formFeedback" class="toast-msg"></div>
+            </div>
+        </form>
+    </div>
+    <footer>🍛 Independent student research • Not affiliated with UCT Housing • Your voice shapes what’s next.</footer>
+</div>
+
+<script>
+    // === GOOGLE APPS SCRIPT WEB APP COMPATIBLE CODE ===
+    // Replace this URL with your actual Apps Script Web App URL (Deploy as web app)
+    // HOW TO SET UP: 
+    // 1. Create a new Google Apps Script project.
+    // 2. Paste the "Code.gs" (provided below in answer) and deploy as Web App (Execute as "Me", Access "Anyone").
+    // 3. Copy the deployment URL and paste it here:
+    const APPS_SCRIPT_URL = "hhttps://script.google.com/macros/s/AKfycbzvbdbS5QPTLt_5sWstCxr63nz2_jd180swGvHoLupYuHE_htyGZgfMwLb_ouFki1bjMw/exec";  // <-- REPLACE WITH YOUR DEPLOYED URL
+
+    const form = document.getElementById('studentSurveyForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        // Helper to get selected radio value
+        function getRadioValue(name) {
+            const radios = document.getElementsByName(name);
+            for(let r of radios) {
+                if(r.checked) return r.value;
+            }
+            return '';
+        }
+
+        // Special handling for buyReason + other field
+        let buyReasonMain = getRadioValue('buyReason');
+        const buyReasonOtherInput = document.querySelector('input[name="buyReasonOther"]');
+        if(buyReasonMain === 'Other:' && buyReasonOtherInput && buyReasonOtherInput.value.trim() !== '') {
+            buyReasonMain = `Other: ${buyReasonOtherInput.value.trim()}`;
+        } else if (buyReasonMain === 'Other:') {
+            buyReasonMain = 'Other (no detail)';
+        }
+
+        // Miss home food logic
+        let missHomeValue = getRadioValue('missHomeFood');
+        let missHomeDetailsRaw = '';
+        if(missHomeValue === 'Yes – tell me what:') {
+            const detailField = document.querySelector('input[name="missHomeDetails"]');
+            if(detailField && detailField.value.trim()) {
+                missHomeDetailsRaw = detailField.value.trim();
+                missHomeValue = `Yes – ${missHomeDetailsRaw}`;
+            } else {
+                missHomeValue = 'Yes (unspecified)';
+            }
+        }
+
+        const payload = {
+            timestamp: new Date().toISOString(),
+            lunchFeeling: getRadioValue('lunchFeeling'),
+            foodProblem: document.querySelector('textarea[name="foodProblem"]').value,
+            wishExists: document.querySelector('textarea[name="wishExists"]').value,
+            tightWeekMeal: document.querySelector('textarea[name="tightWeekMeal"]').value,
+            maxPrice: getRadioValue('maxPrice'),
+            noOptionFit: getRadioValue('noOptionFit'),
+            buyReason: buyReasonMain,
+            wishFoodType: document.querySelector('textarea[name="wishFoodType"]').value,
+            missHomeFood: missHomeValue,
+            wrongPerception: document.querySelector('textarea[name="wrongPerception"]').value,
+            residenceArea: document.querySelector('select[name="residenceArea"]').value || 'Not specified',
+            userEmail: document.querySelector('input[name="userEmail"]').value || ''
+        };
+
+        // validation: required fields check (most are covered by html required, but extra check)
+        if(!payload.lunchFeeling || !payload.foodProblem || !payload.wishExists || !payload.tightWeekMeal || !payload.maxPrice || !payload.noOptionFit || !payload.buyReason || !payload.wishFoodType || !payload.wrongPerception) {
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.style.background = '#c44536';
+            feedbackDiv.innerText = '❌ Please answer all required questions (marked with *).';
+            setTimeout(() => { feedbackDiv.style.display = 'none'; }, 3000);
+            return;
+        }
+
+        // Show loading feedback
+        const submitBtn = document.querySelector('.submit-btn');
+        const originalText = submitBtn.innerText;
+        submitBtn.innerText = 'Submitting...';
+        submitBtn.disabled = true;
+
+        try {
+            const response = await fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',  // simpler for Apps Script testing, but we use redirect
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload)
+            });
+            // With no-cors, we can't read response, but we assume success.
+            // In Apps Script we return 200. But no-cors hides body. So we show success.
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.style.background = '#2c5f2d';
+            feedbackDiv.innerText = '✅ Thank you! Your answers have been recorded. We hear you.';
+            form.reset();  // clear all fields
+            // manually reset radio groups, textareas
+            document.querySelectorAll('input[type="text"], input[type="email"], textarea').forEach(el => el.value = '');
+            document.querySelectorAll('input[type="radio"]').forEach(el => el.checked = false);
+            document.querySelector('select[name="residenceArea"]').value = '';
+            if(buyReasonOtherInput) buyReasonOtherInput.value = '';
+            const missHomeDetailField = document.querySelector('input[name="missHomeDetails"]');
+            if(missHomeDetailField) missHomeDetailField.value = '';
+            setTimeout(() => {
+                feedbackDiv.style.display = 'none';
+            }, 5000);
+        } catch (err) {
+            console.error('Submission error', err);
+            feedbackDiv.style.display = 'block';
+            feedbackDiv.style.background = '#b4432c';
+            feedbackDiv.innerText = '⚠️ Submission failed. Check your internet or Apps Script URL. Data not saved.';
+            setTimeout(() => { feedbackDiv.style.display = 'none'; }, 4000);
+        } finally {
+            submitBtn.innerText = originalText;
+            submitBtn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
